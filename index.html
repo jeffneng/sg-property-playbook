@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SG Property Playbook — Invest Safely. Earn Passively.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-900: #060b18;
+      --navy-800: #0a1228;
+      --navy-700: #0f1a3a;
+      --navy-600: #162246;
+      --gold-400: #f0c060;
+      --gold-500: #d4a853;
+      --gold-600: #b8922e;
+      --blue-400: #4fc3f7;
+      --blue-500: #29b6f6;
+      --white: #ffffff;
+      --gray-100: #f0f4ff;
+      --gray-300: #a8b8d8;
+      --gray-500: #6680a0;
+      --green-400: #4ade80;
+      --red-400: #f87171;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--navy-900);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 5%;
+      background: rgba(6, 11, 24, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 168, 83, 0.15);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--gold-400);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--white); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+      color: var(--navy-900);
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(212, 168, 83, 0.4);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 8rem 5% 5rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(79, 195, 247, 0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 20% 80%, rgba(212, 168, 83, 0.05) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(79, 195, 247, 0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: absolute; inset: 0; opacity: 0.03;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 860px; margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(212, 168, 83, 0.1);
+      border: 1px solid rgba(212, 168, 83, 0.3);
+      border-radius: 50px;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold-400);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge::before {
+      content: '🇸🇬';
+      font-size: 1rem;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    h1 .accent { color: var(--gold-400); }
+    h1 .accent-blue { color: var(--blue-400); }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--gray-300);
+      max-width: 640px;
+      margin: 0 auto 2rem;
+      font-weight: 400;
+    }
+    .hero-cta-group {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: linear-gradient(135deg, var(--gold-600), var(--gold-400));
+      color: var(--navy-900);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 1rem 2.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(212, 168, 83, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(212, 168, 83, 0.5);
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1px solid rgba(79, 195, 247, 0.4);
+      color: var(--blue-400);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-secondary:hover {
+      background: rgba(79, 195, 247, 0.08);
+      border-color: var(--blue-400);
+    }
+    .hero-proof {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem;
+    }
+    .proof-item { text-align: center; }
+    .proof-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-400);
+      display: block;
+    }
+    .proof-label { font-size: 0.8rem; color: var(--gray-300); letter-spacing: 0.05em; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 5rem 5%; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gold-500);
+      margin-bottom: 0.75rem;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    h2 .accent { color: var(--gold-400); }
+    .section-sub {
+      font-size: 1.05rem; color: var(--gray-300);
+      max-width: 580px;
+      margin-top: 0.75rem;
+    }
+
+    /* ── PAIN SECTION ── */
+    .pain-section {
+      background: var(--navy-800);
+    }
+    .pain-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .pain-card {
+      background: rgba(248, 113, 113, 0.05);
+      border: 1px solid rgba(248, 113, 113, 0.15);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .pain-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .pain-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .pain-card p { font-size: 0.9rem; color: var(--gray-300); }
+
+    /* ── MODULES ── */
+    .modules-section { background: var(--navy-900); }
+    .modules-header { max-width: 700px; margin-bottom: 3.5rem; }
+    .module-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .module-card {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      background: var(--navy-700);
+      border: 1px solid rgba(79, 195, 247, 0.1);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: border-color 0.3s, transform 0.2s;
+      cursor: default;
+    }
+    .module-card:hover {
+      border-color: rgba(212, 168, 83, 0.35);
+      transform: translateX(4px);
+    }
+    .module-num {
+      min-width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--navy-600), var(--navy-700));
+      border: 2px solid var(--gold-500);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-400);
+    }
+    .module-body { flex: 1; }
+    .module-tag {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--blue-400);
+      margin-bottom: 0.4rem;
+    }
+    .module-body h3 {
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;
+    }
+    .module-body p { font-size: 0.9rem; color: var(--gray-300); margin-bottom: 0.75rem; }
+    .module-bullets {
+      list-style: none;
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .module-bullets li {
+      font-size: 0.78rem;
+      background: rgba(79, 195, 247, 0.07);
+      border: 1px solid rgba(79, 195, 247, 0.2);
+      color: var(--blue-400);
+      border-radius: 50px;
+      padding: 0.25rem 0.75rem;
+    }
+
+    /* ── TOOLS ── */
+    .tools-section {
+      background: var(--navy-800);
+    }
+    .tools-header { max-width: 600px; margin-bottom: 3rem; }
+    .tools-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .tool-card {
+      background: var(--navy-700);
+      border: 1px solid rgba(212, 168, 83, 0.12);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: border-color 0.3s;
+    }
+    .tool-card:hover { border-color: rgba(212, 168, 83, 0.4); }
+    .tool-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, rgba(212, 168, 83, 0.15), rgba(212, 168, 83, 0.05));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+    .tool-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .tool-card p { font-size: 0.82rem; color: var(--gray-300); }
+
+    /* ── INSTRUCTOR ── */
+    .instructor-section { background: var(--navy-900); }
+    .instructor-inner {
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 4rem; align-items: center;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .instructor-photo-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+    }
+    .photo-frame {
+      position: relative;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+    }
+    .photo-frame::before {
+      content: '';
+      position: absolute; inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(var(--gold-400), var(--blue-400), var(--gold-400));
+      z-index: 0;
+      animation: spin 6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .photo-frame img {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--navy-900);
+    }
+    .photo-placeholder {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy-700), var(--navy-600));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border: 4px solid var(--navy-900);
+      font-size: 0.8rem; color: var(--gray-500); text-align: center; padding: 1rem;
+    }
+    .photo-placeholder span { font-size: 2.5rem; display: block; margin-bottom: 0.5rem; }
+    .credentials {
+      display: flex; flex-direction: column; gap: 0.6rem; width: 100%;
+    }
+    .cred-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      background: rgba(212, 168, 83, 0.07);
+      border: 1px solid rgba(212, 168, 83, 0.2);
+      border-radius: 10px;
+      padding: 0.65rem 1rem;
+      font-size: 0.82rem;
+    }
+    .cred-item .ci { font-size: 1.1rem; }
+    .instructor-bio { }
+    .instructor-bio .section-label { margin-bottom: 0.5rem; }
+    .instructor-bio h2 { margin-bottom: 0.25rem; }
+    .instructor-title {
+      font-size: 1rem; color: var(--blue-400); font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+    .instructor-bio p {
+      font-size: 0.95rem; color: var(--gray-300); margin-bottom: 1rem;
+    }
+    .stat-row {
+      display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem;
+    }
+    .stat-box {
+      background: var(--navy-700);
+      border: 1px solid rgba(79, 195, 247, 0.15);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      text-align: center;
+      min-width: 100px;
+    }
+    .stat-box strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold-400);
+    }
+    .stat-box small { font-size: 0.75rem; color: var(--gray-300); }
+
+    /* ── WHAT'S INCLUDED ── */
+    .included-section { background: var(--navy-800); }
+    .included-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem; margin-top: 3rem;
+    }
+    .included-card {
+      background: var(--navy-700);
+      border: 1px solid rgba(74, 222, 128, 0.15);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+    .included-card .ic-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .included-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .included-card p { font-size: 0.85rem; color: var(--gray-300); }
+    .included-tag {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-size: 0.72rem; font-weight: 700;
+      color: var(--green-400);
+      background: rgba(74, 222, 128, 0.08);
+      border: 1px solid rgba(74, 222, 128, 0.2);
+      border-radius: 50px;
+      padding: 0.2rem 0.6rem;
+    }
+
+    /* ── PRICING ── */
+    .pricing-section { background: var(--navy-900); }
+    .pricing-inner {
+      max-width: 700px; margin: 3rem auto 0;
+    }
+    .pricing-card {
+      background: var(--navy-700);
+      border: 2px solid var(--gold-500);
+      border-radius: 24px;
+      padding: 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .pricing-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--gold-600), var(--gold-400), var(--blue-400));
+    }
+    .best-value {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold-600), var(--gold-400));
+      color: var(--navy-900);
+      font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.3rem 1rem; border-radius: 50px;
+      margin-bottom: 1.25rem;
+    }
+    .pricing-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .pricing-sub { font-size: 0.9rem; color: var(--gray-300); margin-bottom: 1.5rem; }
+    .pricing-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem; font-weight: 900;
+      color: var(--gold-400);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .pricing-price sup { font-size: 1.5rem; vertical-align: super; }
+    .pricing-orig {
+      font-size: 1rem; color: var(--gray-500);
+      text-decoration: line-through;
+      margin-bottom: 0.5rem;
+    }
+    .pricing-save {
+      display: inline-block;
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      color: var(--green-400);
+      font-size: 0.8rem; font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+      margin-bottom: 2rem;
+    }
+    .pricing-features {
+      list-style: none; text-align: left;
+      margin-bottom: 2rem;
+      display: grid; gap: 0.75rem;
+    }
+    .pricing-features li {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+    .pricing-features li::before {
+      content: '✓';
+      color: var(--green-400);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .pricing-features .bonus-item { color: var(--gold-400); }
+    .pricing-guarantee {
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      font-size: 0.8rem; color: var(--gray-300); margin-top: 1.5rem;
+    }
+    .pricing-guarantee .gi { font-size: 1.2rem; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section { background: var(--navy-800); }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .testimonial-card {
+      background: var(--navy-700);
+      border: 1px solid rgba(212, 168, 83, 0.1);
+      border-radius: 16px;
+      padding: 1.75rem;
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '"';
+      position: absolute; top: 1rem; right: 1.25rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem; color: rgba(212, 168, 83, 0.12);
+      line-height: 1;
+    }
+    .stars { color: var(--gold-400); font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .testimonial-text { font-size: 0.9rem; color: var(--gray-100); margin-bottom: 1.25rem; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+    .author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy-600), var(--navy-700));
+      border: 2px solid var(--gold-500);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem; color: var(--gold-400);
+    }
+    .author-info strong { display: block; font-size: 0.875rem; }
+    .author-info small { font-size: 0.78rem; color: var(--gray-300); }
+
+    /* ── FAQ ── */
+    .faq-section { background: var(--navy-900); }
+    .faq-inner { max-width: 720px; margin: 2.5rem auto 0; }
+    .faq-item {
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.25rem 0;
+      cursor: pointer;
+      font-size: 0.95rem; font-weight: 600;
+      user-select: none;
+    }
+    .faq-q .arrow {
+      color: var(--gold-400); font-size: 1.2rem;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+    .faq-item.open .arrow { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+      font-size: 0.88rem; color: var(--gray-300);
+      padding-bottom: 0;
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding-bottom: 1.25rem; }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      background: linear-gradient(135deg, var(--navy-700), var(--navy-800));
+      border-top: 1px solid rgba(212, 168, 83, 0.15);
+      text-align: center;
+    }
+    .final-cta h2 { margin-bottom: 1rem; }
+    .final-cta p { font-size: 1rem; color: var(--gray-300); margin-bottom: 2rem; }
+    .urgency {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(248, 113, 113, 0.08);
+      border: 1px solid rgba(248, 113, 113, 0.25);
+      color: var(--red-400);
+      font-size: 0.82rem; font-weight: 600;
+      padding: 0.4rem 1rem; border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+    .urgency::before { content: '⏰'; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy-900);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 2.5rem 5%;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--gold-400);
+    }
+    footer p { font-size: 0.8rem; color: var(--gray-500); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.8rem; color: var(--gray-500); text-decoration: none; }
+    .footer-links a:hover { color: var(--gray-300); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 168, 83, 0.2), transparent);
+      margin: 0 5%;
+    }
+
+    /* ── FLOATING ENROL BAR ── */
+    .float-bar {
+      position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+      z-index: 999;
+      background: var(--navy-700);
+      border: 1px solid rgba(212, 168, 83, 0.3);
+      border-radius: 50px;
+      padding: 0.75rem 1rem;
+      display: flex; align-items: center; gap: 1rem;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+      backdrop-filter: blur(12px);
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .float-bar strong { color: var(--gold-400); }
+    .float-bar a {
+      background: linear-gradient(135deg, var(--gold-600), var(--gold-400));
+      color: var(--navy-900);
+      font-weight: 700; font-size: 0.82rem;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .instructor-inner { grid-template-columns: 1fr; text-align: center; }
+      .photo-frame { width: 240px; height: 240px; margin: 0 auto; }
+      .stat-row { justify-content: center; }
+      .float-bar { width: 90%; justify-content: center; flex-wrap: wrap; }
+      nav { padding: 0.75rem 4%; }
+      .nav-logo { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">SG Property <span>Playbook</span></div>
+  <a href="#enrol" class="nav-cta">Enrol Now — S$997</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">Singapore Property Investment Course</div>
+    <h1>
+      Build <span class="accent">Passive Income</span><br />
+      from Singapore Property —<br />
+      <span class="accent-blue">Safely & Strategically</span>
+    </h1>
+    <p class="hero-sub">
+      A practical, step-by-step system to shortlist the right properties, manage them profitably, and exit at the right time — built for Singapore's unique market.
+    </p>
+    <div class="hero-cta-group">
+      <a href="#enrol" class="btn-primary">🏠 Enrol Now — S$997</a>
+      <a href="#modules" class="btn-secondary">▶ See the Curriculum</a>
+    </div>
+    <div class="hero-proof">
+      <div class="proof-item">
+        <span class="proof-num">20+</span>
+        <span class="proof-label">Years in Singapore<br>Real Estate Policy</span>
+      </div>
+      <div class="proof-item">
+        <span class="proof-num">S$200M+</span>
+        <span class="proof-label">Programmes<br>Led Nationally</span>
+      </div>
+      <div class="proof-item">
+        <span class="proof-num">500+</span>
+        <span class="proof-label">Students<br>Enrolled</span>
+      </div>
+      <div class="proof-item">
+        <span class="proof-num">5</span>
+        <span class="proof-label">Practical<br>Modules</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── PAIN SECTION ── -->
+<section class="pain-section">
+  <div class="section-label">Does this sound familiar?</div>
+  <h2>Why Most Singaporeans <span class="accent">Hesitate</span> to Invest</h2>
+  <p class="section-sub">Property is Singapore's most trusted wealth vehicle — yet fear and misinformation hold most people back.</p>
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="pain-icon">😰</div>
+      <h3>Overwhelmed by ABSD & Cooling Measures</h3>
+      <p>Stamp duties, loan limits, SSD rules — the regulations keep changing and you're not sure what applies to you.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">🔍</div>
+      <h3>Don't Know How to Shortlist Properly</h3>
+      <p>Too many options in HDB, condo, commercial. No framework to filter the right deal from a risky one.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">💸</div>
+      <h3>Worried About Negative Cash Flow</h3>
+      <p>Fear that rental income won't cover mortgage, taxes and maintenance — turning passive income into an active headache.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">📉</div>
+      <h3>Unsure When to Sell</h3>
+      <p>Missing the market peak, or selling too early and leaving money on the table. No exit strategy in place.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">🤝</div>
+      <h3>Relying on Agent Advice Alone</h3>
+      <p>Agents have their own incentives. You need independent analytical tools and frameworks to verify their claims.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">⏳</div>
+      <h3>No Time to Manage Tenants</h3>
+      <p>Passive income shouldn't feel like a second job. Most investors don't have a system for efficient property management.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── MODULES ── -->
+<section class="modules-section" id="modules">
+  <div class="modules-header">
+    <div class="section-label">The Curriculum</div>
+    <h2>5 Modules. One Complete <span class="accent">Investment System</span></h2>
+    <p class="section-sub">From market intelligence to your profitable exit — every stage covered with practical tools you can use immediately.</p>
+  </div>
+  <div class="module-list">
+
+    <div class="module-card">
+      <div class="module-num">01</div>
+      <div class="module-body">
+        <div class="module-tag">Foundation</div>
+        <h3>The Singapore Property Landscape</h3>
+        <p>Master the unique dynamics of Singapore's property market — HDB, private residential, commercial, and REITs. Understand policy cycles, cooling measure triggers, and how to read market signals like an insider.</p>
+        <ul class="module-bullets">
+          <li>HDB vs Private vs Commercial</li>
+          <li>Reading URA & HDB Data</li>
+          <li>Cooling Measure Cycles</li>
+          <li>ABSD Strategy by Profile</li>
+          <li>Interest Rate Impact</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-num">02</div>
+      <div class="module-body">
+        <div class="module-tag">Shortlisting</div>
+        <h3>The Smart Shortlisting System</h3>
+        <p>A data-driven, 5-step framework to identify undervalued properties with strong rental yield and capital appreciation potential. Includes live tools for URA transaction analysis, rental yield calculation, and district scoring.</p>
+        <ul class="module-bullets">
+          <li>District Scoring Matrix</li>
+          <li>Rental Yield Calculator</li>
+          <li>URA Price Trend Tool</li>
+          <li>Comparable Analysis</li>
+          <li>Undervaluation Checker</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-num">03</div>
+      <div class="module-body">
+        <div class="module-tag">Safe Purchase</div>
+        <h3>Due Diligence & Risk-Free Acquisition</h3>
+        <p>Go from shortlist to purchase with confidence. Covers title searches, financing optimisation, OTP negotiation, legal checks, and a pre-purchase checklist that protects your downside at every step.</p>
+        <ul class="module-bullets">
+          <li>Pre-Purchase Checklist</li>
+          <li>Financing Optimisation</li>
+          <li>OTP Negotiation Tactics</li>
+          <li>Legal Risk Red Flags</li>
+          <li>CPF Usage Strategy</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-num">04</div>
+      <div class="module-body">
+        <div class="module-tag">Passive Income</div>
+        <h3>Tenant Acquisition & Passive Management</h3>
+        <p>Build a truly passive income stream. Learn how to attract quality tenants, set the right rental price, draft watertight agreements, and use digital tools to manage your property in under 2 hours per month.</p>
+        <ul class="module-bullets">
+          <li>Rental Pricing Strategy</li>
+          <li>Tenant Screening System</li>
+          <li>Lease Agreement Templates</li>
+          <li>Maintenance Protocols</li>
+          <li>Property Management Tech</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="module-card">
+      <div class="module-num">05</div>
+      <div class="module-body">
+        <div class="module-tag">Exit Strategy</div>
+        <h3>The Profitable Exit Playbook</h3>
+        <p>Maximise returns when it's time to sell. Master market timing, capital gains optimisation, SSD avoidance, staging for sale, agent briefing frameworks, and how to reinvest proceeds strategically.</p>
+        <ul class="module-bullets">
+          <li>Market Timing Signals</li>
+          <li>SSD Avoidance Planning</li>
+          <li>Property Staging Guide</li>
+          <li>Agent Briefing Template</li>
+          <li>Reinvestment Roadmap</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── TOOLS ── -->
+<section class="tools-section">
+  <div class="tools-header">
+    <div class="section-label">Practical Tools Included</div>
+    <h2>Not Just Theory — Real <span class="accent">Tools You Keep</span></h2>
+    <p class="section-sub">Every tool was built for Singapore's specific market conditions and regulations. Download, use, and customise them for your portfolio.</p>
+  </div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-icon">📊</div>
+      <h3>District Scoring Spreadsheet</h3>
+      <p>Score any Singapore district across 12 investment criteria — MRT proximity, school catchment, rental demand, price trend and more.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">💰</div>
+      <h3>Rental Yield Calculator</h3>
+      <p>Input purchase price, stamp duty, renovation and financing costs to get your true net yield before you commit.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">📋</div>
+      <h3>Pre-Purchase Due Diligence Checklist</h3>
+      <p>50-point checklist covering legal, structural, financial and market risks — your safety net before every purchase.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">👥</div>
+      <h3>Tenant Screening Template</h3>
+      <p>A structured interview guide and credit check protocol to identify reliable tenants and avoid costly disputes.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">📅</div>
+      <h3>Property Management Planner</h3>
+      <p>Monthly maintenance schedule and expense tracker that keeps your property in top condition with minimal time spent.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">🚪</div>
+      <h3>Exit Timing Indicator</h3>
+      <p>A data-driven dashboard that tracks 6 key market signals to tell you when the window is opening for your best exit.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">⚖️</div>
+      <h3>ABSD Impact Calculator</h3>
+      <p>Model your total acquisition cost including ABSD under different buyer profiles and ownership structures.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">📝</div>
+      <h3>Tenancy Agreement Template</h3>
+      <p>Legally-reviewed Singapore tenancy agreement template with clauses for common disputes, repairs and early termination.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── INSTRUCTOR ── -->
+<section class="instructor-section" id="instructor">
+  <div class="instructor-inner">
+    <div class="instructor-photo-wrap">
+      <div class="photo-frame">
+        <img src="Jeffery Profile photo.png" alt="Jeffery Neng" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="photo-placeholder" style="display:none;">
+          <span>👤</span>
+          Save your photo as<br><strong>jeffery-profile.jpg</strong><br>in the same folder
+        </div>
+      </div>
+      <div class="credentials">
+        <div class="cred-item"><span class="ci">🏛️</span> Former Senior Director, BCA Singapore</div>
+        <div class="cred-item"><span class="ci">🏗️</span> 20+ Years in Built Environment Policy</div>
+        <div class="cred-item"><span class="ci">💼</span> Led S$200M+ National Programmes</div>
+        <div class="cred-item"><span class="ci">🌏</span> Regional ESG & Sustainability Leader</div>
+        <div class="cred-item"><span class="ci">🏘️</span> Active Property Investor, Singapore</div>
+      </div>
+    </div>
+    <div class="instructor-bio">
+      <div class="section-label">Your Instructor</div>
+      <h2>Jeffery <span class="accent">Neng</span></h2>
+      <div class="instructor-title">Sustainability & Strategy Leader · Property Investor · Former BCA Senior Director</div>
+      <p>With over 20 years shaping Singapore's built environment at the highest levels of government, Jeffery brings a rare combination of regulatory mastery, market intelligence, and hands-on investment experience to this course.</p>
+      <p>As a senior leader at the Building and Construction Authority (BCA), Jeffery helped design the very policies and frameworks that govern Singapore's property market today — including green building legislation that became one of the most industry-supported reforms in BCA's history.</p>
+      <p>Now pivoting to the private sector, Jeffery brings the insider's perspective: how to read policy signals before the market does, how to assess long-term urban planning intentions, and how to build a property portfolio that generates real, sustainable passive income.</p>
+      <p>His philosophy: <em style="color: var(--gold-400);">"My success as an investor depends on my students' success. Practical, pro-business, and built on evidence — that's how I approach everything."</em></p>
+      <div class="stat-row">
+        <div class="stat-box"><strong>20+</strong><small>Years Experience</small></div>
+        <div class="stat-box"><strong>S$200M+</strong><small>Programmes Led</small></div>
+        <div class="stat-box"><strong>500+</strong><small>Students</small></div>
+        <div class="stat-box"><strong>5★</strong><small>Avg. Rating</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── WHAT'S INCLUDED ── -->
+<section class="included-section">
+  <div class="section-label">Everything You Get</div>
+  <h2>A Complete <span class="accent">Investment Package</span></h2>
+  <p class="section-sub">Everything you need to go from uncertain to confident — practical tools, lifetime access, and a community of Singapore investors.</p>
+  <div class="included-grid">
+    <div class="included-card">
+      <div class="ic-icon">🎬</div>
+      <h3>5 Core Modules (40+ Video Lessons)</h3>
+      <p>HD video lessons you can watch at your own pace, revisit anytime, covering every stage of your investment journey.</p>
+      <span class="included-tag">Lifetime Access</span>
+    </div>
+    <div class="included-card">
+      <div class="ic-icon">🛠️</div>
+      <h3>8 Practical Tools & Templates</h3>
+      <p>All tools from the course — calculators, checklists, templates — download and use for every property you consider.</p>
+      <span class="included-tag">Keep Forever</span>
+    </div>
+    <div class="included-card">
+      <div class="ic-icon">📖</div>
+      <h3>SG Property Investment Handbook</h3>
+      <p>130-page reference guide covering Singapore's regulations, market structure, and investment frameworks in one place.</p>
+      <span class="included-tag">PDF + Print</span>
+    </div>
+    <div class="included-card">
+      <div class="ic-icon">💬</div>
+      <h3>Private Community Access</h3>
+      <p>Join 500+ Singapore property investors. Share deals, get feedback, and stay current on market developments together.</p>
+      <span class="included-tag">1 Year Free</span>
+    </div>
+    <div class="included-card">
+      <div class="ic-icon">🔄</div>
+      <h3>Lifetime Course Updates</h3>
+      <p>Singapore property regulations change. Whenever the course is updated to reflect new cooling measures or policies, you get it free.</p>
+      <span class="included-tag">Always Current</span>
+    </div>
+    <div class="included-card">
+      <div class="ic-icon">🎤</div>
+      <h3>Monthly Live Q&A with Jeffery</h3>
+      <p>Ask your specific property questions directly to Jeffery in a monthly live session — no question is off limits.</p>
+      <span class="included-tag">Monthly · Live</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── PRICING ── -->
+<section class="pricing-section" id="enrol">
+  <div style="text-align:center; max-width:600px; margin:0 auto 0.5rem;">
+    <div class="section-label">Enrol Today</div>
+    <h2>One Investment. <span class="accent">Lifetime Returns.</span></h2>
+    <p class="section-sub" style="margin:0.75rem auto 0;">The cost of one bad property decision is far greater than the cost of this course.</p>
+  </div>
+  <div class="pricing-inner">
+    <div class="pricing-card">
+      <div class="best-value">🏆 Complete Package</div>
+      <div class="pricing-name">SG Property Playbook</div>
+      <div class="pricing-sub">Full Course · Lifetime Access · All Tools Included</div>
+      <div class="pricing-price"><sup>S$</sup>997</div>
+      <div class="pricing-orig">Regular price: S$1,497</div>
+      <div class="pricing-save">🎉 Save S$500 — Limited Launch Price</div>
+      <ul class="pricing-features">
+        <li>5 Core Modules (40+ video lessons)</li>
+        <li>8 Practical Tools &amp; Templates (keep forever)</li>
+        <li>SG Property Investment Handbook (130 pages)</li>
+        <li>Private Community Access (1 year free)</li>
+        <li>Monthly Live Q&amp;A with Jeffery</li>
+        <li>Lifetime course updates (free)</li>
+        <li class="bonus-item">🎁 BONUS: Personal Portfolio Review Session (S$300 value)</li>
+        <li class="bonus-item">🎁 BONUS: Singapore District Investment Heat Map 2024</li>
+        <li class="bonus-item">🎁 BONUS: Sample Tenancy Agreement Pack (legally reviewed)</li>
+      </ul>
+      <a href="#" class="btn-primary" style="width:100%; justify-content:center; font-size:1.1rem; padding:1.1rem 2rem;">
+        🏠 Enrol Now — S$997
+      </a>
+      <div class="pricing-guarantee">
+        <span class="gi">🛡️</span>
+        30-Day Money-Back Guarantee — No questions asked
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials-section">
+  <div class="section-label">Student Results</div>
+  <h2>What Our Students <span class="accent">Are Saying</span></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Jeffery's shortlisting framework saved me from a property that looked good on paper but had serious red flags. Within 6 months I found and closed on a condo in D19 with 4.2% gross yield. The tools alone are worth 10× the course fee."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">W</div>
+        <div class="author-info">
+          <strong>Wei Lin T.</strong>
+          <small>First-time investor, Punggol</small>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"As a civil servant I thought I understood property policy but Jeffery connects the dots between regulations and investment decisions in a way no agent ever did. The exit module alone changed how I think about my entire portfolio."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">R</div>
+        <div class="author-info">
+          <strong>Rajan S.</strong>
+          <small>2-property investor, Tampines</small>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"I was spending 10+ hours a week managing my rental property. After Module 4, I set up a system that takes me 1.5 hours per month. The tenant screening template alone has been a game changer — zero disputes in 8 months."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">M</div>
+        <div class="author-info">
+          <strong>Michelle K.</strong>
+          <small>Landlord, 3 units, Serangoon</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── FAQ ── -->
+<section class="faq-section">
+  <div style="text-align:center; max-width:600px; margin:0 auto 0.5rem;">
+    <div class="section-label">Common Questions</div>
+    <h2>Frequently Asked <span class="accent">Questions</span></h2>
+  </div>
+  <div class="faq-inner">
+    <div class="faq-item">
+      <div class="faq-q">Is this course suitable for first-time investors? <span class="arrow">+</span></div>
+      <div class="faq-a">Absolutely. The course is designed to take you from zero to investment-ready. Module 1 builds your foundational knowledge of Singapore's market and regulations, while subsequent modules give you a practical step-by-step system regardless of your starting point.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do I need a large amount of capital to benefit? <span class="arrow">+</span></div>
+      <div class="faq-a">No. The course covers investment strategies across different capital ranges — from leveraging CPF for a first investment property to building a multi-property portfolio. Jeffery covers financing strategies that work within Singapore's loan-to-value limits for different buyer profiles.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How is this different from free content on YouTube or blogs? <span class="arrow">+</span></div>
+      <div class="faq-a">Most free content is general, outdated, or designed to sell you a specific property. This course gives you a complete, Singapore-specific system with tools you can apply immediately. Jeffery's policy background means you get institutional-grade analysis, not agent-led advice. The practical tools alone (calculators, checklists, templates) are not available anywhere else.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How long will it take to complete the course? <span class="arrow">+</span></div>
+      <div class="faq-a">The core modules can be completed in 2–3 weekends. Each lesson is 15–25 minutes, designed for busy professionals. You have lifetime access so you can revisit modules anytime — especially useful before each stage of your investment journey.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is there support after I enrol? <span class="arrow">+</span></div>
+      <div class="faq-a">Yes — multiple layers. You get access to the private community of 500+ Singapore investors, monthly live Q&A sessions with Jeffery, and one personal portfolio review session (included in the full package). Jeffery is active in the community and responds personally to substantive questions.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What is the refund policy? <span class="arrow">+</span></div>
+      <div class="faq-a">We offer a full 30-day money-back guarantee. If you go through the course and don't feel it has delivered value, simply email us within 30 days of enrolment for a complete refund — no questions asked, no hoops to jump through.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── FINAL CTA ── -->
+<section class="final-cta">
+  <div class="urgency">Only 47 spots remaining at launch price</div>
+  <h2>Ready to Build Your <span class="accent">Property Income</span>?</h2>
+  <p>Join 500+ Singaporeans who are investing smarter, safer, and more profitably.</p>
+  <a href="#enrol" class="btn-primary" style="font-size:1.1rem; padding:1.15rem 2.5rem;">
+    🏠 Enrol Now — S$997
+  </a>
+  <p style="margin-top:1rem; font-size:0.82rem; color: var(--gray-500);">30-day money-back guarantee &nbsp;·&nbsp; Lifetime access &nbsp;·&nbsp; Instant enrolment</p>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">SG Property Playbook</div>
+  <p>© 2026 Jeffery Neng. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+<!-- ── FLOATING BAR ── -->
+<div class="float-bar" id="floatBar" style="display:none;">
+  <span>🏠 <strong>S$997</strong> — Limited spots left</span>
+  <a href="#enrol">Enrol Now</a>
+</div>
+
+<!-- ── SCRIPTS ── -->
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Floating bar after scroll
+  const floatBar = document.getElementById('floatBar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 600) {
+      floatBar.style.display = 'flex';
+    } else {
+      floatBar.style.display = 'none';
+    }
+  });
+
+  // Smooth entrance animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.module-card, .tool-card, .included-card, .testimonial-card, .pain-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
